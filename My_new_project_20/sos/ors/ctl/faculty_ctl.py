@@ -101,7 +101,6 @@ class FacultyCtl(BaseCtl):
         obj.password = self.form['password']
         obj.dob = self.form['dob']
         obj.address = self.form['address']
-
         obj.gender = self.form['gender']
         obj.course_id = int(self.form['course_id'])
         obj.course_name = CourseService().get(self.form['course_id']).name
@@ -128,7 +127,6 @@ class FacultyCtl(BaseCtl):
         self.form['college_name'] = obj.college_name
 
     def display(self, request, params={}):
-
         return render(request, self.get_template(), {'form': self.form, "preload_data": self.preload(request)})
 
     def submit(self, request, params={}):

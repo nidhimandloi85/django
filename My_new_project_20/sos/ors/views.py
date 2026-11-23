@@ -21,7 +21,7 @@ from .ctl.marksheet_list_ctl import MarksheetListCtl
 from .ctl.change_password_ctl import ChangePasswordCtl
 from .ctl.forget_password_ctl import ForgetPasswordCtl
 from django.http import HttpResponse
-
+from .ctl.my_profile_ctl import MyProfileCtl
 
 def welcome(request):
     return render(request, 'welcome.html')

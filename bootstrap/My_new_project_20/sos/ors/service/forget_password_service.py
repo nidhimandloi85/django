@@ -18,3 +18,5 @@ class ForgetPasswordService(BaseService):
 
     def get(self):
         return User
+
+

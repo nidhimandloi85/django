@@ -63,7 +63,7 @@ class RegistrationCtl(BaseCtl):
     def submit(self, request,params ={}):
             try:
                 user = self.form_to_model(User())
-                self.get_service().register_user(user)
+                self.get_service().user_register(user)
                 self.form['message'] = 'User Registration Successfully...!!!'
                 self.form['error'] = False
             except Exception as e:
@@ -74,4 +74,3 @@ class RegistrationCtl(BaseCtl):
         return 'registration.html'
     def get_service(self):
         return UserService()
-

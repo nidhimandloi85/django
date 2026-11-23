@@ -25,7 +25,7 @@ class ForgetPasswordCtl(BaseCtl):
 
     def submit(self, request, params={}):
         try:
-            user = self.get_service().forget_password(self.form['login_id'])
+            user = self.get_service().forget_password_user(self.form['login_id'])
             self.form['error'] = False
             self.form['message'] = 'your password is ' + str(user.password)
         except Exception as e:

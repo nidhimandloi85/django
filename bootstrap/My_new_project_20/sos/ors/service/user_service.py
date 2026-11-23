@@ -32,3 +32,22 @@ class UserService(BaseService):
         details.text = EmailBuilder.sign_up(obj)
 
         EmailService.send(details)
+
+    def user_change_password(self,obj):
+        self.save(obj)
+        details =EmailDetails()
+        details.to = [obj.login_id]
+        details.subject = 'User Password Change Successfully !!'
+        params={
+            'firstName' : obj.first_name,
+            'lastName': obj.last_name,
+            'loginId': obj.login_id,
+            'password': obj.password
+        }
+        details.text = EmailBuilder.change_password(params)
+        EmailService.send(details)
+
+
+
+
+

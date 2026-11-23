@@ -2,8 +2,6 @@ from django.shortcuts import render,redirect
 from .base_ctl import BaseCtl
 from ..service.course_service import CourseService
 
-
-
 class CourseListCtl(BaseCtl):
 
     def request_to_form(self,request):

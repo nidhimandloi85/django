@@ -25,6 +25,7 @@ class LoginCtl(BaseCtl):
         return render(request, self.get_template(), {'form': self.form})
 
     def submit(self, request,params = {}):
+
             user_data = self.get_service().authenticate(self.form['login_id'], self.form['password'])
 
             if user_data:

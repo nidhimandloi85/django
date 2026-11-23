@@ -17,21 +17,25 @@
 <div class="container d-flex justify-content-center align-items-center"
      style="min-height: 85vh;">
 
-    <div class="card shadow border-0 rounded-4 p-4" style="width: 380px;">
+    <div class="card shadow border-0 rounded-4 p-4" style="width: 400px;">
 
         <h2 class="text-center text-primary fw-bold">Welcome Back!</h2>
-        <p class="text-center text-muted">Login to your account</p>
+        <p class="text-center text-secondary">Login to your account</p>
 
-        <p class="text-center">{{ form.message }}</p>
+        {% if form.message %}
+            <div class="alert {% if form.error %}alert-danger{% else %}alert-success{% endif %} text-center">
+                {{ form.message }}
+            </div>
+        {% endif %}
 
         <form method="POST" autocomplete="off">
             {% csrf_token %}
 
             <input type="text"
                    name="loginId"
-                   class="form-control form-control-lg mb-1"
+                   class="form-control form-control-lg"
                    placeholder="Enter Login ID"
-                   value=""
+                   value="{{ form.login_id|default:'' }}"
                    autocomplete="off">
 
             <small class="text-danger">
@@ -40,9 +44,8 @@
 
             <input type="password"
                    name="password"
-                   class="form-control form-control-lg mt-3 mb-1"
+                   class="form-control form-control-lg mt-3"
                    placeholder="Enter Password"
-                   value=""
                    autocomplete="new-password">
 
             <small class="text-danger">
@@ -50,8 +53,7 @@
             </small>
 
             <div class="text-end mt-2">
-                <a href="/ors/ForgetPassword/"
-                   class="text-decoration-none">
+                <a href="/ors/ForgetPassword/" class="text-decoration-none">
                     Forgot Password?
                 </a>
             </div>
@@ -65,8 +67,7 @@
 
             <p class="text-center mt-3 mb-0">
                 Don't have an account?
-                <a href="/ors/Registration/"
-                   class="text-decoration-none">
+                <a href="/ors/Registration/" class="text-decoration-none">
                     Sign Up
                 </a>
             </p>
