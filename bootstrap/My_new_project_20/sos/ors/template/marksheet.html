@@ -6,7 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Marksheet Form</title>
 
-    <!-- Bootstrap 5 CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
           rel="stylesheet">
 </head>
@@ -15,161 +14,153 @@
 
 {% include 'header.html' %}
 
-<div class="container mt-5 mb-5">
+<div class="container py-4">
+    <div class="card shadow border-0 rounded-4 mx-auto"
+         style="max-width: 800px;">
 
-    <div class="row justify-content-center">
-        <div class="col-md-8 col-lg-6">
+        <div class="card-body p-4 p-md-5">
 
-            <div class="card shadow border-0">
+            <h2 class="text-center text-primary fw-bold mb-2">
+                {% if form.id > 0 %}
+                    Update MarkSheet
+                {% else %}
+                    Add MarkSheet
+                {% endif %}
+            </h2>
 
-                <!-- Heading -->
-                <div class="card-header bg-primary text-white text-center py-3">
-                    <h3 class="mb-0">
+            <p class="text-center text-muted mb-4">
+                {% if form.id > 0 %}
+                    Update marksheet information
+                {% else %}
+                    Enter student marks details
+                {% endif %}
+            </p>
+
+            {% if form.message %}
+                <div class="alert {% if form.error %}alert-danger{% else %}alert-success{% endif %} text-center">
+                    {{ form.message }}
+                </div>
+            {% endif %}
+
+            <form method="POST" autocomplete="off">
+                {% csrf_token %}
+
+                <input type="hidden" name="id" value="{{ form.id }}">
+
+                <div class="row g-3">
+
+                    <!-- Roll Number -->
+                    <div class="col-md-6">
+                        <label class="form-label">Roll Number</label>
+
+                        <input type="text"
+                               name="roll_number"
+                               class="form-control"
+                               placeholder="Enter roll number"
+                               value="{{ form.roll_number|default:'' }}">
+
+                        <small class="text-danger">
+                            {{ form.input_error.roll_number }}
+                        </small>
+                    </div>
+
+                    <!-- Physics -->
+                    <div class="col-md-6">
+                        <label class="form-label">Physics</label>
+
+                        <input type="text"
+                               name="physics"
+                               class="form-control"
+                               placeholder="Enter Physics marks"
+                               value="{{ form.Physics|default:'' }}">
+
+                        <small class="text-danger">
+                            {{ form.input_error.Physics }}
+                        </small>
+                    </div>
+
+                    <!-- Chemistry -->
+                    <div class="col-md-6">
+                        <label class="form-label">Chemistry</label>
+
+                        <input type="text"
+                               name="chemistry"
+                               class="form-control"
+                               placeholder="Enter Chemistry marks"
+                               value="{{ form.Chemistry|default:'' }}">
+
+                        <small class="text-danger">
+                            {{ form.input_error.Chemistry }}
+                        </small>
+                    </div>
+
+                    <!-- Maths -->
+                    <div class="col-md-6">
+                        <label class="form-label">Maths</label>
+
+                        <input type="text"
+                               name="maths"
+                               class="form-control"
+                               placeholder="Enter Maths marks"
+                               value="{{ form.Maths|default:'' }}">
+
+                        <small class="text-danger">
+                            {{ form.input_error.Maths }}
+                        </small>
+                    </div>
+
+                    <!-- Student -->
+                    <div class="col-md-6">
+                        <label class="form-label">Student</label>
+
+                        {{ preload_data.student_select|safe }}
+
+                        <small class="text-danger">
+                            {{ form.input_error.student_id }}
+                        </small>
+                    </div>
+
+                    <!-- Buttons -->
+                    <div class="col-12 d-flex gap-2 mt-4">
+
                         {% if form.id > 0 %}
-                            Update MarkSheet
+
+                            <button type="submit"
+                                    name="operation"
+                                    value="update"
+                                    class="btn btn-primary btn-lg flex-fill">
+                                Update MarkSheet
+                            </button>
+
+                            <a href="/ors/MarksheetList/"
+                               class="btn btn-outline-secondary btn-lg">
+                                Marksheet List
+                            </a>
+
                         {% else %}
-                            Add MarkSheet
+
+                            <button type="submit"
+                                    name="operation"
+                                    value="save"
+                                    class="btn btn-primary btn-lg flex-fill">
+                                Save MarkSheet
+                            </button>
+
+                            <a href="/ors/Marksheet/"
+                               class="btn btn-outline-secondary btn-lg">
+                                Reset
+                            </a>
+
                         {% endif %}
-                    </h3>
-                </div>
 
-                <div class="card-body p-4">
-
-                    <!-- Success / Error Message -->
-                    {% if form.message %}
-                        {% if form.error %}
-                            <div class="alert alert-danger text-center">
-                                {{ form.message }}
-                            </div>
-                        {% else %}
-                            <div class="alert alert-success text-center">
-                                {{ form.message }}
-                            </div>
-                        {% endif %}
-                    {% endif %}
-
-                    <form method="POST">
-                        {% csrf_token %}
-
-                        <input type="hidden" name="id" value="{{ form.id }}">
-
-                        <!-- Roll Number -->
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">Roll Number:</label>
-
-                            <input type="text"
-                                   class="form-control"
-                                   name="roll_number"
-                                   value="{{ form.roll_number }}"
-                                   placeholder="Enter roll number">
-
-                            <small class="text-danger">
-                                {{ form.input_error.roll_number }}
-                            </small>
-                        </div>
-
-                        <!-- Physics -->
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">Physics:</label>
-
-                            <input type="text"
-                                   class="form-control"
-                                   name="physics"
-                                   value="{{ form.Physics }}"
-                                   placeholder="Enter Physics marks">
-
-                            <small class="text-danger">
-                                {{ form.input_error.Physics }}
-                            </small>
-                        </div>
-
-                        <!-- Chemistry -->
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">Chemistry:</label>
-
-                            <input type="text"
-                                   class="form-control"
-                                   name="chemistry"
-                                   value="{{ form.Chemistry }}"
-                                   placeholder="Enter Chemistry marks">
-
-                            <small class="text-danger">
-                                {{ form.input_error.Chemistry }}
-                            </small>
-                        </div>
-
-                        <!-- Maths -->
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">Maths:</label>
-
-                            <input type="text"
-                                   class="form-control"
-                                   name="maths"
-                                   value="{{ form.Maths }}"
-                                   placeholder="Enter Maths marks">
-
-                            <small class="text-danger">
-                                {{ form.input_error.Maths }}
-                            </small>
-                        </div>
-
-                        <!-- Student Dropdown -->
-                        <div class="mb-3">
-                            <label class="form-label fw-bold">Student:</label>
-
-                            {{ preload_data.student_select|safe }}
-
-                            <small class="text-danger">
-                                {{ form.input_error.student_id }}
-                            </small>
-                        </div>
-
-                        <!-- Buttons -->
-                        <div class="d-flex gap-2 justify-content-center mt-4">
-
-                            {% if form.id > 0 %}
-
-                                <button type="submit"
-                                        name="operation"
-                                        value="update"
-                                        class="btn btn-primary px-4">
-                                    Update
-                                </button>
-
-                                <a href="/ors/MarksheetList/"
-                                   class="btn btn-secondary px-4">
-                                    List
-                                </a>
-
-                            {% else %}
-
-                                <button type="submit"
-                                        name="operation"
-                                        value="save"
-                                        class="btn btn-success px-4">
-                                    Save
-                                </button>
-
-                                <a href="/ors/Marksheet/"
-                                   class="btn btn-secondary px-4">
-                                    Reset
-                                </a>
-
-                            {% endif %}
-
-                        </div>
-
-                    </form>
+                    </div>
 
                 </div>
-            </div>
+            </form>
 
         </div>
     </div>
 </div>
-
-<!-- Bootstrap 5 JS -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 
 </body>
 </html>

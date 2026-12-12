@@ -29,6 +29,7 @@ class BaseCtl:
     def form_to_model(self, obj):
         pass
 
+
     def model_to_form(self, obj):
         pass
 

@@ -47,7 +47,6 @@ class RoleCtl(BaseCtl):
                 self.get_service().save(role)
                 if self.form['id'] > 0:
                     self.form['message'] = 'Role update Successfully...!!!'
-
                 else:
                     self.form['message'] = 'Role Added Successfully...!!!'
 

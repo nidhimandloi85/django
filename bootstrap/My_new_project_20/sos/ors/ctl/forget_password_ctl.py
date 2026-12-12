@@ -1,6 +1,7 @@
 from django.shortcuts import render
 
-from ..service.forget_password_service import ForgetPasswordService
+
+from ..service.user_service import UserService
 from ..utility.data_validator import DataValidator
 from .base_ctl import BaseCtl
 
@@ -25,9 +26,9 @@ class ForgetPasswordCtl(BaseCtl):
 
     def submit(self, request, params={}):
         try:
-            user = self.get_service().forget_password_user(self.form['login_id'])
+            self.get_service().user_forget_password(self.form['login_id'])
             self.form['error'] = False
-            self.form['message'] = 'your password is ' + str(user.password)
+            self.form['message'] = 'password sent to your registred email'
         except Exception as e:
             self.form['message'] = str(e)
             self.form['error'] = True
@@ -38,4 +39,4 @@ class ForgetPasswordCtl(BaseCtl):
         return 'forget_password.html'
 
     def get_service(self):
-        return ForgetPasswordService()
+        return UserService()

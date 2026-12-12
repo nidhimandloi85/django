@@ -21,20 +21,20 @@ from .ctl.marksheet_list_ctl import MarksheetListCtl
 from .ctl.change_password_ctl import ChangePasswordCtl
 from .ctl.forget_password_ctl import ForgetPasswordCtl
 from django.http import HttpResponse
+from .ctl.my_profile_ctl import MyProfileCtl
 
 
 def welcome(request):
     return render(request, 'welcome.html')
+
+
 def user_logout(request):
     request.session['first_name'] = None
     return redirect('/ors/Login/')
 
 
-def action(request, page,operation = '',id =0):
+def action(request, page, operation='', id=0):
     ctl_name = page + "Ctl()"
+    print('ctl name:', ctl_name)
     ctl_obj = eval(ctl_name)
-    return ctl_obj.execute(request,params = {'operation':operation,'id':id})
-
-
-
-
+    return ctl_obj.execute(request, params={'operation': operation, 'id': id})
